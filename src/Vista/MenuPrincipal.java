@@ -14,15 +14,15 @@ public class MenuPrincipal extends BaseFrame {
     
     @Override
     public void mostrar() {
-        JLabel lblTitulo = new JLabel("Menu Principal");
-        lblTitulo.setHorizontalAlignment(SwingConstants.CENTER);
-        lblTitulo.setBorder(BorderFactory.createEmptyBorder(12,0,5,0));
+        JLabel lblTitulo = Estilo.titulo("Menu Principal");
         super.add(lblTitulo, BorderLayout.NORTH);
         
         JPanel botones = new JPanel(new GridLayout(3,0, 8, 8));
+        botones.setOpaque(false);
         botones.setBorder(BorderFactory.createEmptyBorder(12,12,12,12));
         
         JButton btn1 = new JButton("Iniciar sesion");
+        Estilo.boton(btn1);
         btn1.addActionListener(e -> {
             dispose();
             new LoginVista(banco).mostrar();
@@ -30,6 +30,7 @@ public class MenuPrincipal extends BaseFrame {
         botones.add(btn1);
         
         JButton btn2 = new JButton("Registrar cliente");
+        Estilo.boton(btn2);
         btn2.addActionListener(e -> {
             dispose();
             new MenuRegistrar(banco).mostrar();
@@ -37,13 +38,14 @@ public class MenuPrincipal extends BaseFrame {
         botones.add(btn2);
         
         JButton btn3 = new JButton("Iniciar administrador");
+        Estilo.boton(btn3);
         btn3.addActionListener(new ActionListener() {
             
             @Override
             public void actionPerformed(ActionEvent e) {
                 JOptionPane frame = new JOptionPane();
                 String clave = JOptionPane.showInputDialog(frame, "Ingrese la contraseña de administrador:");
-                if (clave.equals(banco.CLAVE_ADMIN)){
+                if (clave != null && clave.equals(banco.CLAVE_ADMIN)){
                     dispose();
                     new MenuAdmin(banco).mostrar();
                 } else {

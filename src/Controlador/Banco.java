@@ -88,16 +88,8 @@ public class Banco implements Serializable{
         return null;
     }
     
-    public Cliente registrarCliente(String[] info){
-        
-        String rut = info[0].trim();
-        String nombre = info[1].trim();
-        String clave = info[2].trim();
-        
-        if (rut.isEmpty() || nombre.isEmpty() || clave.isEmpty()) {return null;}
-        
-        if (clientes.containsKey(rut)) {return null;}
-        
+    public Cliente registrarCliente(String nombre, String rut,String clave){
+
         Cliente cliente = new Cliente(rut, nombre, clave);
         clientes.put(rut, cliente);
                 
@@ -208,6 +200,7 @@ public class Banco implements Serializable{
         if (t == null) return false;
         return historial.remove(t);
     }
+    
     //-----PERSISTENCIA
     public static Banco cargarDatos() {
         if (!new File(archivo).exists()) return new Banco();

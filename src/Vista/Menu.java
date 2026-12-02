@@ -97,7 +97,7 @@ public class Menu {
                     System.out.print("|  Cree clave de acceso: ");
                     info[2] = sc.nextLine();
                     
-                    Cliente c = banco.registrarCliente(info);
+                    Cliente c = banco.registrarCliente(info[0], info[1],info[2]);
                     if (c != null) {
                         System.out.println("\nCliente registrado correctamente.");
                         System.out.println("Iniciando sesion...");

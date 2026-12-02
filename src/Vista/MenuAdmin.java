@@ -17,14 +17,15 @@ public class MenuAdmin extends BaseFrame{
 
     @Override
     public void mostrar() {
-        JLabel lblTitulo = new JLabel("Menu Administrador");
-        lblTitulo.setHorizontalAlignment(SwingConstants.CENTER);
-        lblTitulo.setBorder(BorderFactory.createEmptyBorder(12,12,12,12));
+        JLabel lblTitulo = Estilo.titulo("Menu Administrador");
         super.add(lblTitulo, BorderLayout.NORTH);
         
-        JPanel panelCentro = new JPanel(new GridLayout(5, 1));
+        JPanel panelCentro = new JPanel(new GridLayout(5, 1, 8, 8));
+        panelCentro.setOpaque(false);
+        panelCentro.setBorder(BorderFactory.createEmptyBorder(12, 12, 12, 12));
         
         JButton btn1 = new JButton("Ranking de clientes");
+        Estilo.boton(btn1);
         btn1.addActionListener(e->{
             
             String[] colummnas = {"Nombre", "Ranking"};
@@ -46,11 +47,10 @@ public class MenuAdmin extends BaseFrame{
         panelCentro.add(btn1);
         
         JButton btn2 = new JButton("Historial de Transacciones");
+        Estilo.boton(btn2);
         btn2.addActionListener(e -> {
-            //  Definir los encabezados de las columnas
             String[] columnas = {"Fecha", "Tipo", "Monto", "Cuenta Origen", "Cuenta Destino"};
             
-            // Crear el modelo (bloqueando la edición de celdas por el usuario)
             DefaultTableModel modelo = new DefaultTableModel(columnas, 0) {
                 @Override
                 public boolean isCellEditable(int row, int column) {
@@ -58,7 +58,7 @@ public class MenuAdmin extends BaseFrame{
                 }
             };
 
-            //  Llenar el modelo con los datos de tu objeto 'banco'            
+            //  Llenar el modelo con los datos del banco           
             for (Transaccion t : banco.getHistorial()) {
                 Object[] fila = {
                     t.getFecha(),
@@ -74,6 +74,7 @@ public class MenuAdmin extends BaseFrame{
         panelCentro.add(btn2);
         
         JButton btn3 = new JButton("Clientes Ordenados por nombre");
+        Estilo.boton(btn3);
         btn3.addActionListener(e->{
             
             String[] columnas = {"Nombre", "Rut"};
@@ -96,6 +97,7 @@ public class MenuAdmin extends BaseFrame{
         panelCentro.add(btn3);
         
         JButton btn5 = new JButton("Salir");
+        Estilo.boton(btn5);
         btn5.addActionListener(e->{
             dispose();
             new MenuPrincipal(banco).mostrar();
@@ -109,20 +111,27 @@ public class MenuAdmin extends BaseFrame{
     }
     
     public void crearTabla(DefaultTableModel modelo, ArrayList lista){
-            //  Crear la tabla y meterla en un JScrollPane
             JTable tabla = new JTable(modelo);
+            Estilo.tabla(tabla);
             JScrollPane scrollPane = new JScrollPane(tabla);
+            scrollPane.setBorder(BorderFactory.createEmptyBorder());
 
             //  Mostrar en una ventana emergente 
             JDialog dialogTabla = new JDialog(this, "Historial de Transacciones", true);
             dialogTabla.setSize(650, 350);
             dialogTabla.setLocationRelativeTo(this);
+            dialogTabla.getContentPane().setBackground(Estilo.FONDO);
             dialogTabla.add(scrollPane, BorderLayout.CENTER);
             
-            JPanel botones = new JPanel(new GridLayout(3,0));
+            JPanel botones = new JPanel(new GridLayout(3,0, 8, 8));
+            botones.setOpaque(false);
+            botones.setBorder(BorderFactory.createEmptyBorder(12, 12, 12, 12));
             
-            JButton btnEliminar = new JButton("Eliminar");
-            btnEliminar.addActionListener(e -> {
+            Object item = lista.get(0);
+            if (item instanceof Cliente){
+                JButton btnEliminar = new JButton("Eliminar");
+                Estilo.boton(btnEliminar);
+                btnEliminar.addActionListener((var e) -> {
                 int fila = tabla.getSelectedRow();
                 
                 if (fila == -1) {
@@ -132,14 +141,11 @@ public class MenuAdmin extends BaseFrame{
                 // Confirmar antes de eliminar
                 int resp = JOptionPane.showConfirmDialog(this,"¿Confirmar eliminacion? "+ JOptionPane.YES_NO_OPTION);
                 if (resp == JOptionPane.YES_OPTION) {
-                    Object item = lista.get(fila);
+                    
                     boolean eliminadoBackend = false;
                     
-                     //Falta eliminar el dato del backend
-                    if (item instanceof Cliente) {
-                        eliminadoBackend = banco.eliminarCliente((Cliente) item);
-                    } else if (item instanceof Transaccion) {
-                        eliminadoBackend = banco.eliminarTransaccion((Transaccion) item);
+                    if (item instanceof Cliente cliente) {
+                        eliminadoBackend = banco.eliminarCliente(cliente);
                     }
                     if (eliminadoBackend) {
                         lista.remove(fila);
@@ -150,16 +156,22 @@ public class MenuAdmin extends BaseFrame{
                 }
             dialogTabla.setVisible(true);
             });
+            
+            
             botones.add(btnEliminar);
+            }
             
             JButton btnInforme = new JButton("Generar informe");
+            Estilo.boton(btnInforme);
             btnInforme.addActionListener(l ->{
+                
                 
                 }
             );
             botones.add(btnInforme);
             
             JButton btnCerrar = new JButton("Cerrar");
+            Estilo.boton(btnCerrar);
             btnCerrar.addActionListener(ev -> dialogTabla.dispose());
             botones.add(btnCerrar);
             
@@ -168,4 +180,3 @@ public class MenuAdmin extends BaseFrame{
             dialogTabla.setVisible(true);
     }
 }
-    

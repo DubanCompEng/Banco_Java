@@ -11,10 +11,12 @@ public abstract class BaseFrame extends JFrame {
     public BaseFrame(String titulo, Banco banco) {
         super(titulo);
         this.banco = banco;
+        getContentPane().setBackground(Estilo.FONDO);
         setSize(850, 560);
         setLocationRelativeTo(null);
         setDefaultCloseOperation(EXIT_ON_CLOSE);
-        // guarda automáticamente cuando el usuario cierra la ventana
+        
+        // guarda automáticamente cuando se cierra la ventana
         addWindowListener(new WindowAdapter() {
             @Override
             public void windowClosing(WindowEvent e) {
