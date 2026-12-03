@@ -10,7 +10,7 @@ public class LoginVista extends BaseFrame {
     
     public LoginVista(Banco banco) {
         super("Banco — Login", banco);
-        setSize(400, 300);
+        setSize(450, 350);
         setResizable(false);
     }
 

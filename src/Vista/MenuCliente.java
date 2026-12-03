@@ -422,10 +422,14 @@ public class MenuCliente extends BaseFrame {
         contenido.setBorder(BorderFactory.createEmptyBorder(16, 16, 16, 16));
         contenido.add(new JScrollPane(tabla), BorderLayout.CENTER);
 
+        JButton btnDescargar = new JButton("Descargar cartola");
+        Estilo.boton(btnDescargar);
+        btnDescargar.addActionListener(e -> {banco.descargarPDF(tabla, "Cartola");});
         JButton cerrar = new JButton("Cerrar");
         Estilo.boton(cerrar);
         cerrar.addActionListener(e -> dialogo.dispose());
         JPanel pie = new JPanel(new FlowLayout(FlowLayout.RIGHT));
+        pie.add(btnDescargar);
         pie.add(cerrar);
         contenido.add(pie, BorderLayout.SOUTH);
 

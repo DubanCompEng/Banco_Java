@@ -19,6 +19,20 @@ import java.io.*;
 import java.util.HashMap;
 import java.util.ArrayList;
 import javax.swing.SwingUtilities;
+import com.lowagie.text.Document;
+import com.lowagie.text.DocumentException;
+import com.lowagie.text.Paragraph;
+import com.lowagie.text.pdf.PdfPTable;
+import com.lowagie.text.pdf.PdfWriter;
+import javax.swing.table.TableModel;
+import java.io.File;
+import java.io.FileNotFoundException;
+import java.io.FileOutputStream;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+import javax.swing.JOptionPane;
+import javax.swing.JTable;
+
 
 public class Banco implements Serializable{
     private static final long serialVersionUID = 1L;
@@ -177,6 +191,44 @@ public class Banco implements Serializable{
     }
     
     //-----REPORTES
+    public void descargarPDF(JTable tabla, String titulo) {
+        TableModel modelo = tabla.getModel(); // los datos de la tabla están en su modelo
+
+        Document doc = new Document();
+        try {
+            // El archivo se guarda en la carpeta del proyecto
+            String ruta = System.getProperty("user.dir") + File.separator + "Cartola.pdf";
+            PdfWriter.getInstance(doc, new FileOutputStream(ruta));
+
+            doc.open();
+
+            doc.add(new Paragraph(titulo)); // el título que te pasan
+
+            // Tabla del PDF con el mismo número de columnas que la JTable
+            PdfPTable pdfTable = new PdfPTable(modelo.getColumnCount());
+
+            // Encabezados
+            for (int i = 0; i < modelo.getColumnCount(); i++) {
+                pdfTable.addCell(modelo.getColumnName(i));
+            }
+            // Filas: se recorre fila por fila y columna por columna
+            for (int i = 0; i < modelo.getRowCount(); i++) {
+                for (int j = 0; j < modelo.getColumnCount(); j++) {
+                    Object valor = modelo.getValueAt(i, j);
+
+                    if (valor != null) pdfTable.addCell(valor.toString());
+                    else pdfTable.addCell(""); // celda vacía si no hay dato
+                }
+            }
+
+            JOptionPane.showMessageDialog(null, "PDF guardado en:\n" + ruta);
+            doc.add(pdfTable);
+            doc.close();
+        } catch (FileNotFoundException | DocumentException ex) {
+            JOptionPane.showMessageDialog(null, "Error al crear el PDF: " + ex.getMessage());
+        }
+    }
+    
     public ArrayList<Cliente> rankingClientes() {
         ArrayList<Cliente> lista = new ArrayList<>(clientes.values());
         lista.sort((a, b) -> Double.compare(b.getValorRanking(), a.getValorRanking()));
