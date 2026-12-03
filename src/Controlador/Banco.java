@@ -28,8 +28,6 @@ import javax.swing.table.TableModel;
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
-import java.util.logging.Level;
-import java.util.logging.Logger;
 import javax.swing.JOptionPane;
 import javax.swing.JTable;
 
@@ -192,11 +190,11 @@ public class Banco implements Serializable{
     
     //-----REPORTES
     public void descargarPDF(JTable tabla, String titulo) {
-        TableModel modelo = tabla.getModel(); // los datos de la tabla están en su modelo
+        TableModel modelo = tabla.getModel();
 
         Document doc = new Document();
         try {
-            // El archivo se guarda en la carpeta del proyecto
+            // el archivo se guarda en la carpeta del proyecto
             String ruta = System.getProperty("user.dir") + File.separator + "Cartola.pdf";
             PdfWriter.getInstance(doc, new FileOutputStream(ruta));
 
@@ -204,14 +202,14 @@ public class Banco implements Serializable{
 
             doc.add(new Paragraph(titulo)); // el título que te pasan
 
-            // Tabla del PDF con el mismo número de columnas que la JTable
+            // tabla del PDF con el mismo número de columnas que la JTable
             PdfPTable pdfTable = new PdfPTable(modelo.getColumnCount());
 
-            // Encabezados
+            // encabezados
             for (int i = 0; i < modelo.getColumnCount(); i++) {
                 pdfTable.addCell(modelo.getColumnName(i));
             }
-            // Filas: se recorre fila por fila y columna por columna
+            // filas
             for (int i = 0; i < modelo.getRowCount(); i++) {
                 for (int j = 0; j < modelo.getColumnCount(); j++) {
                     Object valor = modelo.getValueAt(i, j);
@@ -221,6 +219,7 @@ public class Banco implements Serializable{
                 }
             }
 
+            // se muestra la ruta de guardado
             JOptionPane.showMessageDialog(null, "PDF guardado en:\n" + ruta);
             doc.add(pdfTable);
             doc.close();

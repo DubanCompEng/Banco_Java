@@ -163,11 +163,7 @@ public class MenuAdmin extends BaseFrame{
             
             JButton btnInforme = new JButton("Generar informe");
             Estilo.boton(btnInforme);
-            btnInforme.addActionListener(l ->{
-                
-                
-                }
-            );
+            btnInforme.addActionListener(e ->{banco.descargarPDF(tabla, "informe");});
             botones.add(btnInforme);
             
             JButton btnCerrar = new JButton("Cerrar");
